@@ -1,4 +1,4 @@
-const K='ph-16',D=['./','lib/supabase.js','lib/leaflet.js','lib/leaflet.css','lib/mahalle.js','lib/hikaye.js','ikon-192.png','logo.svg','logo-koyu.svg'];
+const K='ph-17',D=['./','lib/supabase.js','lib/leaflet.js','lib/leaflet.css','lib/mahalle.js','lib/hikaye.js','ikon-192.png','logo.svg','logo-koyu.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(K).then(c=>c.addAll(D)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k!=K).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.searchParams.has('m'))return;
