@@ -21,7 +21,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* kabuk */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px var(--gr) 10px var(--gl);display:flex;align-items:center;gap:10px;min-height:64px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.top h1{flex:1;font-size:22px}
+.top h1{flex:1;font-size:22px}.top .lg{display:block;height:30px;width:auto}.top .yl{flex:none;width:28px;height:28px;object-fit:cover;object-position:left}.top .gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}.ib:hover{background:var(--soft)}
 .ib b{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--redf);color:#fff;font-size:13px;line-height:20px;text-align:center;padding:0 5px}
 main{padding:20px var(--gr) calc(110px + env(safe-area-inset-bottom,0px)) var(--gl);max-width:1240px}
@@ -35,7 +35,7 @@ nav.b .logo{display:none}
 nav.b{inset:0 auto 0 0;width:228px;flex-direction:column;gap:4px;border:0;border-right:1px solid var(--line);padding:20px 14px;padding-left:max(14px,env(safe-area-inset-left,0px))}
 nav.b button{flex:none;min-height:50px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 14px;font-size:16px}
 nav.b button[aria-current]{background:var(--acc2)}
-nav.b .logo{display:block;font-weight:800;font-size:20px;line-height:1.1;padding:4px 14px 20px;color:var(--acc)}
+.top .lg,.top .yl{display:none}.top .gz{position:static;width:auto;height:auto;clip-path:none}nav.b .logo{display:block;font-weight:800;font-size:20px;line-height:1.1;padding:4px 14px 20px;color:var(--acc)}
 nav.b .add{background:var(--acc);color:var(--on)}nav.b .add i{width:auto;height:auto}nav.b .add[aria-current]{background:var(--accd);color:var(--on)}
 .top,main{padding-left:32px;padding-right:32px}main{padding-bottom:60px}}
 /* giriş */
@@ -265,7 +265,7 @@ function sakla(){const f=root.querySelector('form[data-f=ilan],form[data-f=talep
 const dolu=d=>{const l=d.ed&&il(d.ed);if(d.ed&&!l)return false;if(!l)return!!(d.baslik||d.fiyat||d.m2||d.mah||d.acik||d.photos.length);const n=x=>JSON.stringify(x&&typeof x=='object'&&!Array.isArray(x)?Object.entries(x).filter(e=>e[1]).sort():x??'');return Object.keys(SUT).some(k=>n(d[k])!=n(l[k]))};
 function taslak(id){if(!id){if(D?.ed)D=null;D??=TSK;TSK=null}else if(D&&D.ed!=id){if(!D.ed&&dolu(D))TSK=D;D=null}if(D){if(dolu(D))D.dev=true;else D=null}}
 function draw(keep){const y=scrollY;sakla();if(!me())return login();const[t,h]=W[V.v](V.id),tops=['havuz','talepler','ekle','ben','yonetim'].includes(V.v),n=S.N.filter(x=>x.to==S.me&&!x.ok).length,nav=me().rol=='y'?[NAV[0],NAV[1],NAV[2],['yonetim','shield','Yönetim'],NAV[3]]:NAV,cur=GRP[V.v]||(tops?V.v:'');
- root.innerHTML=`<div class="app"><header class="top">${tops?'':`<button class="ib" data-a="geri" aria-label="Geri">${ic('back')}</button>`}<h1>${esc(t)}</h1><button class="ib" data-a="go" data-v="bildirim" aria-label="Bildirimler, ${n} yeni">${ic('bell')}${n?`<b>${n}</b>`:''}</button></header><main>${h}</main></div><nav class="b" aria-label="Ana menü"><div class="logo"><img src="logo.svg" alt="Emlaktaş" style="display:block;width:100%;height:auto"></div>${nav.map(([v,i,l])=>`<button class="${v=='ekle'?'add':''}" data-a="tab" data-v="${v}" ${cur==v?'aria-current="page"':''}><i>${ic(i)}</i>${l}</button>`).join('')}</nav>`;
+ root.innerHTML=`<div class="app"><header class="top">${tops?'':`<button class="ib" data-a="geri" aria-label="Geri">${ic('back')}</button>`}${tops&&cur!='havuz'?'<img class="yl" src="logo.svg" alt="">':''}<h1>${tops&&cur=='havuz'?`<img class="lg" src="logo.svg" alt="Emlaktaş"><span class="gz">${esc(t)}</span>`:esc(t)}</h1><button class="ib" data-a="go" data-v="bildirim" aria-label="Bildirimler, ${n} yeni">${ic('bell')}${n?`<b>${n}</b>`:''}</button></header><main>${h}</main></div><nav class="b" aria-label="Ana menü"><div class="logo"><img src="logo.svg" alt="Emlaktaş" style="display:block;width:100%;height:auto"></div>${nav.map(([v,i,l])=>`<button class="${v=='ekle'?'add':''}" data-a="tab" data-v="${v}" ${cur==v?'aria-current="page"':''}><i>${ic(i)}</i>${l}</button>`).join('')}</nav>`;
  scrollTo(0,keep?y:V.y||0);haritalar();if(['hikaye','musteri'].includes(V.v)&&il(V.id))story(il(V.id));if(V.v=='musteri'&&il(V.id))fotoHazir(il(V.id))}
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)};
 const go=(v,id)=>{V.y=scrollY;S.st.push(V);V={v,id};history.pushState(1,'');draw()};
